@@ -1,13 +1,14 @@
-From 091edc4f5607d120f31e5947ac6da11485c2f9c4 Mon Sep 17 00:00:00 2001
+From 8942788db022f9a08510a99dcd574731c2e9f79e Mon Sep 17 00:00:00 2001
 From: user <user@example.com>
 Date: Fri, 18 Dec 2026 19:04:05 +0800
 Subject: [PATCH] packages: trim unused features and build libmpv only
 
 ---
  cmake/packages_check.cmake | 14 +++----
+ packages/CMakeLists.txt    | 70 --------------------------------
  packages/ffmpeg.cmake      | 81 ++++----------------------------------
  packages/mpv.cmake         | 59 ++++++++-------------------
- 3 files changed, 29 insertions(+), 125 deletions(-)
+ 4 files changed, 29 insertions(+), 195 deletions(-)
 
 diff --git a/cmake/packages_check.cmake b/cmake/packages_check.cmake
 index e062242..bf56caa 100644
@@ -55,6 +56,123 @@ index e062242..bf56caa 100644
      set(xxhash_dispatch "-DDISPATCH=ON")
      set(xxhash_cflags "-DXXH_X86DISPATCH_ALLOW_AVX=1")
      set(ffmpeg_uavs3d "uavs3d")
+diff --git a/packages/CMakeLists.txt b/packages/CMakeLists.txt
+index 1ada4b4..52bd2c1 100644
+--- a/packages/CMakeLists.txt
++++ b/packages/CMakeLists.txt
+@@ -1,112 +1,42 @@
+ set_property(DIRECTORY PROPERTY EP_STEP_TARGETS download)
+ include(${PROJECT_SOURCE_DIR}/cmake/packages_check.cmake)
+ list(APPEND ep
+-    gmp
+-    xz
+-    lzo
+     uchardet
+-    libsamplerate
+-    rubberband
+     zlib
+     zstd
+     bzip2
+     libjpeg
+     lcms2
+-    lame
+-    ogg
+-    vorbis
+-    opus-dnn
+-    opus
+-    speex
+-    libmodplug
+-    libvpx
+-    xvidcore
+-    game-music-emu
+     libpng
+-    x264
+-    x265
+-    libdvdcss
+-    libdvdread
+-    libdvdnav
+     libiconv
+-    luajit
+     fribidi
+-    expat
+-    nettle
+-    mbedtls
+     libxml2
+     brotli
+     freetype2
+-    libudfread
+-    libbluray
+     harfbuzz
+-    libsoxr
+     graphengine
+     libzimg
+     fontconfig
+     libunibreak
+     libass
+-    subrandr
+     libvpl
+     amf-headers
+-    avisynth-headers
+     nvcodec-headers
+-    libmysofa
+-    aom
+     xxhash
+     dav1d
+-    libwebp
+-    vapoursynth
+-    libbs2b
+     openssl
+-    libssh
+-    libsrt
+-    libarchive
+-    highway
+-    libjxl
+-    uavs3d
+-    davs2
+-    angle-headers
+-    mujs
+     spirv-headers
+     spirv-tools
+     spirv-cross
+     glslang
+     vulkan-header
+     vulkan
+-    libsdl2
+-    openal-soft
+-    libopenmpt
+     shaderc
+     glad
+     fast_float
+-    svtav1
+     libplacebo
+-    libva
+-    libzvbi
+-    libaribcaption
+-    libsixel
+     ffmpeg
+-    ngtcp2
+-    nghttp3
+-    nghttp2
+-    c-ares
+-    libpsl
+-    curl
+     mpv
+-    mpv-release
+-    mpv-packaging
+-    flac
+-    opusfile
+-    libopusenc
+-    opus-tools
+-    termcap
+-    readline
+-    cryptopp
+-    sqlite
+-    libuv
+-    libsodium
+-    megasdk
+ )
+ foreach(package IN LISTS ep)
+     if(NOT ${SINGLE_SOURCE_LOCATION} STREQUAL "")
 diff --git a/packages/ffmpeg.cmake b/packages/ffmpeg.cmake
 index fc0149d..0d45b9f 100644
 --- a/packages/ffmpeg.cmake
